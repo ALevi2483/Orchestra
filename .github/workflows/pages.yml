@@ -12,16 +12,20 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      feed_sha256: ${{ steps.stage.outputs.feed_sha256 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Build calendar subscription and stage the static site
+        id: stage
         run: |
           mkdir -p _site
           git archive HEAD | tar -x -C _site
           node scripts/build-calendar-feed.cjs _site/calendar.ics
+          echo "feed_sha256=$(sha256sum _site/calendar.ics | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
           rm -rf _site/.github _site/scripts
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -42,6 +46,41 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Require GitHub Actions as the Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          if [[ "$source_type" != workflow ]]; then
+            echo "::error::Set Settings → Pages → Build and deployment → Source to GitHub Actions. Branch publishing can replace the site with a build that lacks calendar.ics."
+            exit 1
+          fi
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the public subscription feed
+        env:
+          FEED_SHA256: ${{ needs.build.outputs.feed_sha256 }}
+        run: |
+          for attempt in {1..12}; do
+            if status=$(curl --silent --show-error --max-time 15 --output calendar.ics \
+              --write-out '%{http_code}' https://westernbranchorchestra.org/calendar.ics) &&
+              [[ "$status" == 200 ]] &&
+              echo "$FEED_SHA256  calendar.ics" | sha256sum --check --status; then
+              echo "Public calendar.ics returned HTTP 200 and matches the generated feed."
+              exit 0
+            fi
+            echo "Attempt $attempt: HTTP ${status:-unknown} or the public feed does not yet match."
+            sleep 10
+          done
+          echo "::error::The public calendar URL did not return the generated iCalendar feed."
+          exit 1
+      - name: Report the .net subscription endpoint
+        run: |
+          if response=$(curl --silent --show-error --max-time 15 --output calendar-net.ics \
+            --write-out '%{http_code} %{redirect_url}' https://westernbranchorchestra.net/calendar.ics); then
+            echo ".net calendar.ics: $response"
+            if cmp --silent calendar.ics calendar-net.ics; then
+              echo "The .net endpoint also serves the generated feed."
+            fi
+          fi
