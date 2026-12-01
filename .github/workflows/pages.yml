@@ -63,24 +63,31 @@ jobs:
           FEED_SHA256: ${{ needs.build.outputs.feed_sha256 }}
         run: |
           for attempt in {1..12}; do
-            if status=$(curl --silent --show-error --max-time 15 --output calendar.ics \
-              --write-out '%{http_code}' https://westernbranchorchestra.org/calendar.ics) &&
-              [[ "$status" == 200 ]] &&
+            if response=$(curl --silent --show-error --max-time 15 --output calendar.ics \
+              --write-out '%{http_code} %{content_type}' https://westernbranchorchestra.org/calendar.ics) &&
+              [[ "$response" == "200 text/calendar" || "$response" == "200 text/calendar;"* ]] &&
               echo "$FEED_SHA256  calendar.ics" | sha256sum --check --status; then
-              echo "Public calendar.ics returned HTTP 200 and matches the generated feed."
+              echo "Public calendar.ics returned $response and matches the generated feed."
               exit 0
             fi
-            echo "Attempt $attempt: HTTP ${status:-unknown} or the public feed does not yet match."
+            echo "Attempt $attempt: ${response:-no response} or the public feed does not yet match."
             sleep 10
           done
           echo "::error::The public calendar URL did not return the generated iCalendar feed."
           exit 1
-      - name: Report the .net subscription endpoint
+      - name: Report DNS, TLS, and redirects for the public calendar domains
+        if: always()
         run: |
-          if response=$(curl --silent --show-error --max-time 15 --output calendar-net.ics \
-            --write-out '%{http_code} %{redirect_url}' https://westernbranchorchestra.net/calendar.ics); then
-            echo ".net calendar.ics: $response"
-            if cmp --silent calendar.ics calendar-net.ics; then
-              echo "The .net endpoint also serves the generated feed."
-            fi
-          fi
+          for host in westernbranchorchestra.org www.westernbranchorchestra.org \
+              westernbranchorchestra.net www.westernbranchorchestra.net; do
+            echo "::group::$host"
+            getent ahosts "$host" | awk '{print $1}' | sort -u || true
+            for scheme in http https; do
+              curl --silent --show-error --max-time 10 --output /dev/null \
+                --write-out '%{url_effective} HTTP %{http_code} %{content_type} redirect=%{redirect_url}\n' \
+                "$scheme://$host/calendar.ics" || true
+            done
+            timeout 12 openssl s_client -connect "$host:443" -servername "$host" \
+              -verify_hostname "$host" -verify_return_error -brief </dev/null || true
+            echo "::endgroup::"
+          done
