@@ -1,0 +1,240 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Western Branch Orchestras//Orchestra Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Western Branch Orchestras
+BEGIN:VEVENT
+UID:event-wbhs-halloween@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261027T230000Z
+SUMMARY:WBHS: Halloween Concert
+DESCRIPTION:7:00 PM • Location TBD\nhttps://westernbranchorchestra.org/ca
+ lendar.html#event-wbhs-halloween
+URL:https://westernbranchorchestra.org/calendar.html#event-wbhs-halloween
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbhs-winter@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270116T000000Z
+SUMMARY:WBHS: Winter Concert
+DESCRIPTION:7:00 PM • Western Branch High School\nhttps://westernbranchor
+ chestra.org/calendar.html#event-wbhs-winter
+URL:https://westernbranchorchestra.org/calendar.html#event-wbhs-winter
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbhs-disney@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270330
+SUMMARY:WBHS: Disney Trip
+DESCRIPTION:Disney Trip\nhttps://westernbranchorchestra.org/calendar.html#e
+ vent-wbhs-disney
+URL:https://westernbranchorchestra.org/calendar.html#event-wbhs-disney
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbhs-spring@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270601T230000Z
+SUMMARY:WBHS: Spring Concert
+DESCRIPTION:7:00 PM\nhttps://westernbranchorchestra.org/calendar.html#event
+ -wbhs-spring
+URL:https://westernbranchorchestra.org/calendar.html#event-wbhs-spring
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-spirit-wear@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+SUMMARY:JMS: Jolliff Orchestra Spirit Wear Order Deadline
+DESCRIPTION:Spirit wear orders due\nhttps://westernbranchorchestra.org/cale
+ ndar.html#event-jms-spirit-wear
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-spirit-wear
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-jr-district-audition@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+SUMMARY:JMS: Jr. District Audition
+DESCRIPTION:Interested 7th & 8th • Jolliff MS\nhttps://westernbranchorche
+ stra.org/calendar.html#event-jms-jr-district-audition
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-jr-district-
+ audition
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-fall-concert@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261027T230000Z
+SUMMARY:JMS: Fall Concert
+DESCRIPTION:8th Grade* • 7:00 PM\nhttps://westernbranchorchestra.org/cale
+ ndar.html#event-jms-fall-concert
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-fall-concert
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-va-arts@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261119T143000Z
+SUMMARY:JMS: VA Arts Festival Quartet Performance
+DESCRIPTION:6th\, 7th & 8th • 9:30 AM • Not open to the public\nhttps:/
+ /westernbranchorchestra.org/calendar.html#event-jms-va-arts
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-va-arts
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-winter@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261211T003000Z
+SUMMARY:JMS: Winter Concert
+DESCRIPTION:6th*\, 7th* & 8th* • 7:30 PM • Jolliff Auditorium\nhttps://
+ westernbranchorchestra.org/calendar.html#event-jms-winter
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-winter
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-jr-district-event@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270115T233000Z
+SUMMARY:JMS: Jr. District Event
+DESCRIPTION:Select 7th & 8th • 6:30 PM\nhttps://westernbranchorchestra.or
+ g/calendar.html#event-jms-jr-district-event
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-jr-district-
+ event
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-rising-sixth@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270122
+SUMMARY:JMS: Rising 6th Grade Performances
+DESCRIPTION:8th Grade* • TBD with select 7th\nhttps://westernbranchorches
+ tra.org/calendar.html#event-jms-rising-sixth
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-rising-sixth
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-preassessment@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270311T000000Z
+SUMMARY:JMS: Pre-Assessment Concert
+DESCRIPTION:8th Grade* • 7:00 PM\nhttps://westernbranchorchestra.org/cale
+ ndar.html#event-jms-preassessment
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-preassessmen
+ t
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-state-assessment@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270319
+SUMMARY:JMS: State Assessment Performance
+DESCRIPTION:8th Grade* • Details TBD\nhttps://westernbranchorchestra.org/
+ calendar.html#event-jms-state-assessment
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-state-assess
+ ment
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-miosm@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270325T181500Z
+SUMMARY:JMS: Music In Our Schools Month Concert
+DESCRIPTION:6th Grade* • 2:15 PM\nhttps://westernbranchorchestra.org/cale
+ ndar.html#event-jms-miosm
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-miosm
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-all-city@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270423T223000Z
+SUMMARY:JMS: All-City Event
+DESCRIPTION:Select 6th & 7th • 6:30 PM\nhttps://westernbranchorchestra.or
+ g/calendar.html#event-jms-all-city
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-all-city
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-spring-seven@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270504T230000Z
+SUMMARY:JMS: Spring Concert - 7th Grade
+DESCRIPTION:7th Grade* • 7:00 PM\nhttps://westernbranchorchestra.org/cale
+ ndar.html#event-jms-spring-seven
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-spring-seven
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-spring-six-eight@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20270505T230000Z
+SUMMARY:JMS: Spring Concert - 6th & 8th Grade
+DESCRIPTION:6th* & 8th* Grade • 7:00 PM\nhttps://westernbranchorchestra.o
+ rg/calendar.html#event-jms-spring-six-eight
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-spring-six-e
+ ight
+END:VEVENT
+BEGIN:VEVENT
+UID:event-jms-music-parks@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:JMS: Music In The Parks Performance
+DESCRIPTION:Interested 8th Grade • Busch Gardens\nhttps://westernbranchor
+ chestra.org/calendar.html#event-jms-music-parks
+URL:https://westernbranchorchestra.org/calendar.html#event-jms-music-parks
+END:VEVENT
+BEGIN:VEVENT
+UID:event-community-vso@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261004T190000Z
+SUMMARY:Community: CommUNITY Play-In & Sing-Along
+DESCRIPTION:VSO Play-In & Sing-Along • 3:00 PM\nhttps://westernbranchorch
+ estra.org/calendar.html#event-community-vso
+URL:https://westernbranchorchestra.org/calendar.html#event-community-vso
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbopa-flower-deadline@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20261006
+DTEND;VALUE=DATE:20261007
+SUMMARY:WBOPA: Fall Flower Sale Order Deadline
+DESCRIPTION:Fall Flower Sale orders due\nhttps://westernbranchorchestra.org
+ /calendar.html#event-wbopa-flower-deadline
+URL:https://westernbranchorchestra.org/calendar.html#event-wbopa-flower-dea
+ dline
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbopa-red-robin@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART;VALUE=DATE:20261007
+DTEND;VALUE=DATE:20261008
+SUMMARY:WBOPA: Red Robin Giveback Fundraiser
+DESCRIPTION:Red Robin Giveback • 20% of eligible food sales\nhttps://west
+ ernbranchorchestra.org/calendar.html#event-wbopa-red-robin
+URL:https://westernbranchorchestra.org/calendar.html#event-wbopa-red-robin
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbopa-october-meeting@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261008T233000Z
+SUMMARY:WBOPA: WBOPA Monthly Meeting
+DESCRIPTION:Monthly Meeting • 7:30 PM\nhttps://westernbranchorchestra.org
+ /calendar.html#event-wbopa-october-meeting
+URL:https://westernbranchorchestra.org/calendar.html#event-wbopa-october-me
+ eting
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbopa-flower-pickup@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261010T124500Z
+DTEND:20261010T150000Z
+SUMMARY:WBOPA: Fall Flower Sale Pickup & Volunteer Day
+DESCRIPTION:Flower Pickup • 8:45 AM to 11:00 AM\nhttps://westernbranchorc
+ hestra.org/calendar.html#event-wbopa-flower-pickup
+URL:https://westernbranchorchestra.org/calendar.html#event-wbopa-flower-pic
+ kup
+END:VEVENT
+BEGIN:VEVENT
+UID:event-wbopa-november-meeting@westernbranchorchestra.org
+DTSTAMP:20261201T150803Z
+DTSTART:20261113T003000Z
+SUMMARY:WBOPA: WBOPA Monthly Meeting
+DESCRIPTION:Monthly Meeting • 7:30 PM\nhttps://westernbranchorchestra.org
+ /calendar.html#event-wbopa-november-meeting
+URL:https://westernbranchorchestra.org/calendar.html#event-wbopa-november-m
+ eeting
+END:VEVENT
+END:VCALENDAR

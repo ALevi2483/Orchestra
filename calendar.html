@@ -517,12 +517,15 @@ body > .calendar-jump-bar a:focus-visible,
     <details>
       <summary>Subscribe to Calendar</summary>
       <ul>
-        <li><strong>Apple Calendar:</strong> On iPhone or iPad, open <strong>Calendar → Calendars → Add Calendar → Add Subscription Calendar</strong>. On Mac, choose <strong>File → New Calendar Subscription</strong>. Paste the full HTTPS feed URL below.</li>
-        <li><a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">Subscribe in Google Calendar</a> on a computer by pasting the feed URL below.</li>
-        <li><a href="https://outlook.live.com/calendar/">Subscribe in Outlook on the web</a>. Choose <strong>Add calendar → Subscribe from web</strong> and paste the feed URL below.</li>
+        <li><strong>Subscribe with Apple Calendar</strong> by pasting the URL into <strong>Calendar → Calendars → Add Calendar → Add Subscription Calendar</strong> on iPhone or iPad, or <strong>File → New Calendar Subscription</strong> on Mac.</li>
+        <li><a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">Subscribe with Google Calendar</a> on a computer by pasting the feed URL below.</li>
+        <li><a href="https://outlook.live.com/calendar/">Subscribe with Microsoft Outlook</a> on the web. Choose <strong>Add calendar → Subscribe from web</strong> and paste the feed URL below.</li>
       </ul>
-      <p>Feed URL: <a href="https://westernbranchorchestra.org/calendar.ics">https://westernbranchorchestra.org/calendar.ics</a></p>
+      <p>Feed URL: <a id="subscription-url" href="https://westernbranchorchestra.org/calendar.ics">https://westernbranchorchestra.org/calendar.ics</a></p>
+      <button type="button" id="copy-subscription" hidden>Copy Calendar Subscription URL</button>
+      <p id="subscription-status" role="status"></p>
       <p>Use the same account on your phone. Calendar apps refresh subscriptions on their own schedule.</p>
+      <p><a href="calendar.ics" download>Download Calendar File</a> for a one-time import.</p>
     </details>
 
   </div>
@@ -951,6 +954,20 @@ body > .calendar-jump-bar a:focus-visible,
 <script src="js/calendar-events.js"></script>
 
 <script>
+
+const copySubscription = document.getElementById("copy-subscription");
+if (navigator.clipboard?.writeText) {
+  copySubscription.hidden = false;
+  copySubscription.addEventListener("click", async function () {
+    const status = document.getElementById("subscription-status");
+    try {
+      await navigator.clipboard.writeText(document.getElementById("subscription-url").href);
+      status.textContent = "Subscription URL copied.";
+    } catch {
+      status.textContent = "Select and copy the feed URL above.";
+    }
+  });
+}
 
 /* =========================================
    AUTOMATIC UPCOMING LISTS AND ARCHIVES

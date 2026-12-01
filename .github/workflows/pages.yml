@@ -19,12 +19,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the published fallback feed
+        run: node scripts/build-calendar-feed.cjs calendar.ics --check
       - name: Build calendar subscription and stage the static site
         id: stage
         run: |
           mkdir -p _site
           git archive HEAD | tar -x -C _site
           node scripts/build-calendar-feed.cjs _site/calendar.ics
+          python -m pip install --disable-pip-version-check icalendar==6.3.2
+          python scripts/validate-calendar-feed.py calendar.ics _site/calendar.ics
           echo "feed_sha256=$(sha256sum _site/calendar.ics | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
           rm -rf _site/.github _site/scripts
       - uses: actions/upload-pages-artifact@v3
