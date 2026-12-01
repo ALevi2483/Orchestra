@@ -4,7 +4,11 @@ const { events, groupName } = require("../js/calendar-events.js");
 
 const domain = readFileSync(join(__dirname, "../CNAME"), "utf8").trim();
 const site = `https://${domain}`;
-const stamp = utcStamp(new Date());
+const [output = "calendar.ics", ...options] = process.argv.slice(2);
+const check = options[0] === "--check";
+const existing = check ? readFileSync(output, "utf8") : null;
+const stamp = check ? existing.match(/\r\nDTSTAMP:(\d{8}T\d{6}Z)\r\n/)?.[1] : utcStamp(new Date());
+if (!stamp) throw new Error("The checked-in feed has no valid DTSTAMP.");
 const eastern = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
   timeZoneName: "longOffset"
@@ -24,12 +28,20 @@ function nextDay(date) {
   return next.toISOString().slice(0, 10);
 }
 
-function easternStart(date, time) {
+function easternOffset(instant) {
+  return eastern.formatToParts(instant).find(part => part.type === "timeZoneName").value.slice(3);
+}
+
+function easternTime(date, time) {
   const localClock = `${date}T${time}:00`;
-  // Use the offset on the event date so summer and winter times both convert correctly.
-  const offset = eastern.formatToParts(new Date(`${localClock}Z`))
-    .find(part => part.type === "timeZoneName").value.slice(3);
-  return utcStamp(new Date(localClock + offset));
+  const guess = new Date(`${localClock}Z`);
+  const candidate = new Date(localClock + easternOffset(guess));
+  const offset = easternOffset(candidate);
+  const instant = new Date(localClock + offset);
+  if (easternOffset(instant) !== offset) {
+    throw new Error(`Nonexistent Eastern wall time: ${localClock}`);
+  }
+  return utcStamp(instant);
 }
 
 function escapeText(value) {
@@ -66,8 +78,9 @@ for (const event of events) {
   const url = `${site}/calendar.html#${encodeURIComponent(event.id)}`;
   const end = event.to || event.d;
   const start = event.startTime && end === event.d
-    ? [`DTSTART:${easternStart(event.d, event.startTime)}`]
+    ? [`DTSTART:${easternTime(event.d, event.startTime)}`]
     : [`DTSTART;VALUE=DATE:${dateStamp(event.d)}`, `DTEND;VALUE=DATE:${dateStamp(nextDay(end))}`];
+  if (event.endTime) start.push(`DTEND:${easternTime(end, event.endTime)}`);
 
   lines.push(
     "BEGIN:VEVENT",
@@ -82,4 +95,11 @@ for (const event of events) {
 }
 
 lines.push("END:VCALENDAR");
-writeFileSync(process.argv[2] || "calendar.ics", lines.map(fold).join("\r\n") + "\r\n");
+const feed = lines.map(fold).join("\r\n") + "\r\n";
+if (check) {
+  if (existing !== feed) {
+    throw new Error("calendar.ics is stale. Run node scripts/build-calendar-feed.cjs and commit the result.");
+  }
+} else {
+  writeFileSync(output, feed, "utf8");
+}

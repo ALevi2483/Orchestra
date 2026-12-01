@@ -688,6 +688,7 @@
       k: "Fundraiser / Volunteer",
       t: "Fall Flower Sale Pickup & Volunteer Day",
       startTime: "08:45",
+      endTime: "11:00",
       short: "Flower Pickup • 8:45 AM to 11:00 AM",
       details: `
         <p><strong>Saturday, October 10, 2026</strong></p>
