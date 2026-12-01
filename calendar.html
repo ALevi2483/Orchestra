@@ -85,17 +85,9 @@ html {
   font-weight: 800;
 }
 
-.calendar-subscription summary.button::after {
-  content: " ▾" / "";
-}
-
-.calendar-subscription details[open] > summary.button::after {
-  content: " ▴" / "";
-}
-
 .calendar-subscription-instructions {
   margin: 8px 0 0;
-  padding: 12px 16px 12px 36px;
+  padding: 12px 16px;
   border-radius: 10px;
   background: var(--white);
   color: var(--navy);
@@ -111,17 +103,8 @@ html {
   text-decoration: underline;
 }
 
-.calendar-subscription-instructions .button {
-  margin: 10px 0;
-  text-align: center;
-  text-decoration: none;
-}
-
-.calendar-subscription-devices .calendar-subscription-instructions {
-  padding: 12px 16px;
-}
-
-.calendar-subscription-instructions ol {
+.calendar-subscription-instructions ol,
+.calendar-subscription-instructions ul {
   margin: 0;
   padding-left: 22px;
 }
@@ -130,37 +113,29 @@ html {
   color: var(--navy);
 }
 
+.calendar-subscription-instructions > * + * {
+  margin-top: 10px;
+}
+
 .calendar-subscription-instructions [role="status"]:not(:empty) {
-  margin-bottom: 8px;
   font-weight: 700;
 }
 
-.calendar-subscription-options {
-  display: flex;
-  justify-content: center;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-  margin-top: 8px;
+.page-banner .calendar-subscription .calendar-subscription-note {
+  margin-top: 6px;
+  font-size: .875rem;
 }
 
-.calendar-subscription .copy-calendar-link,
-.calendar-subscription-other > summary {
+.calendar-subscription-help > summary {
   min-height: 44px;
   padding: 10px 6px;
   color: var(--white);
-  font: inherit;
   font-weight: 700;
-  text-decoration: underline;
 }
 
-.calendar-subscription .copy-calendar-link {
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.calendar-subscription-other[open] {
-  flex-basis: 100%;
+.calendar-subscription-instructions .copy-calendar-link {
+  width: auto;
+  min-height: 44px;
 }
 
 .calendar-subscription a:focus-visible,
@@ -654,43 +629,29 @@ body > .calendar-jump-bar a:focus-visible,
       <p>Stay up to date with orchestra events. Add our calendar to your phone once and receive future schedule updates automatically.</p>
 
       <div class="calendar-subscription-devices">
-        <details id="apple-calendar-option" name="calendar-subscription-options">
-          <summary class="button">Apple Calendar (iPhone / iPad)</summary>
-          <div class="calendar-subscription-instructions">
-            <p id="apple-calendar-status" role="status"></p>
-            <ol>
-              <li>Open the <strong>Calendar</strong> app. Tap <strong>Calendars → Add Calendar → Add Subscription Calendar</strong>.</li>
-              <li>Paste the link, then tap <strong>Subscribe</strong> and <strong>Add</strong>.</li>
-            </ol>
-            <noscript><p>Copy the link under <strong>Other Calendar Options</strong> first.</p></noscript>
-          </div>
-        </details>
-
-        <details name="calendar-subscription-options">
-          <summary class="button">Google Calendar (Android)</summary>
-          <div class="calendar-subscription-instructions">
-            <p>Use a computer for this one-time setup. Sign in with the Google account you use on your phone.</p>
-            <a class="button" id="open-google-calendar" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">Open Google Calendar</a>
-            <p>In Google Calendar, paste the link and click <strong>Add calendar</strong>.</p>
-            <p id="google-calendar-status" role="status"></p>
-            <noscript><p>Copy the link under <strong>Other Calendar Options</strong> first.</p></noscript>
-          </div>
-        </details>
+        <a class="button" href="webcal://westernbranchorchestra.org/calendar.ics">Apple Calendar (iPhone / iPad)</a>
+        <a class="button" id="open-google-calendar" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">Google Calendar (Android)</a>
       </div>
+      <p class="calendar-subscription-note">Set up Google Calendar once on a computer to see events on your phone.</p>
 
-      <div class="calendar-subscription-options">
-        <button type="button" class="copy-calendar-link" id="copy-subscription" hidden>Copy Calendar Link</button>
-        <details id="other-calendar-options" class="calendar-subscription-other">
-          <summary>Other Calendar Options</summary>
-          <ul class="calendar-subscription-instructions">
-            <li><a href="https://outlook.live.com/calendar/">Microsoft Outlook on the web</a>: choose <strong>Add calendar → Subscribe from web</strong> and paste the link below.</li>
-            <li><strong>Apple Calendar on Mac:</strong> Choose <strong>File → New Calendar Subscription</strong> and paste the link below.</li>
-            <li>To add the calendar in another app, choose its subscription option and paste <a id="subscription-url" class="calendar-subscription-url" href="https://westernbranchorchestra.org/calendar.ics">https://westernbranchorchestra.org/calendar.ics</a>.</li>
-            <li><a href="calendar.ics" download>Download Calendar File</a> for a one-time import.</li>
-          </ul>
-        </details>
-      </div>
-      <p id="subscription-status" role="status"></p>
+      <details id="calendar-subscription-help" class="calendar-subscription-help">
+        <summary>Need Help?</summary>
+        <div class="calendar-subscription-instructions">
+          <p><a id="subscription-url" class="calendar-subscription-url" href="https://westernbranchorchestra.org/calendar.ics">https://westernbranchorchestra.org/calendar.ics</a></p>
+          <button type="button" class="button copy-calendar-link" id="copy-subscription" hidden>Copy Calendar Link</button>
+          <p id="subscription-status" role="status"></p>
+          <p><strong>Apple Calendar:</strong> If you see a security warning, cancel it. If the prompt doesn’t open or you canceled it, copy the link above. In Calendar, tap <strong>Calendars → Add Calendar → Add Subscription Calendar</strong>. Paste the link, then tap <strong>Subscribe</strong> and <strong>Add</strong>. On a Mac, use <strong>File → New Calendar Subscription</strong>.</p>
+          <p><strong>Google Calendar:</strong> On a computer, sign in with the Google account you use on your phone. Click the Google Calendar button above, paste the calendar link into <strong>URL of calendar</strong>, then click <strong>Add calendar</strong>.</p>
+          <details>
+            <summary><strong>Other Calendar Options</strong></summary>
+            <ul>
+              <li><a href="https://outlook.live.com/calendar/">Microsoft Outlook on the web</a>: choose <strong>Add calendar → Subscribe from web</strong> and paste the link above.</li>
+              <li>For another calendar app, choose its subscription option and paste the link above.</li>
+              <li><a href="calendar.ics" download>Download Calendar File</a> for a one-time import.</li>
+            </ul>
+          </details>
+        </div>
+      </details>
     </section>
 
   </div>
@@ -1122,18 +1083,18 @@ body > .calendar-jump-bar a:focus-visible,
 
 (function () {
   const subscriptionUrl = document.getElementById("subscription-url");
-  const otherOptions = document.getElementById("other-calendar-options");
+  const help = document.getElementById("calendar-subscription-help");
   const copyButton = document.getElementById("copy-subscription");
-  const appleCalendar = document.getElementById("apple-calendar-option");
   const googleCalendar = document.getElementById("open-google-calendar");
+  const status = document.getElementById("subscription-status");
 
-  async function copyCalendarLink(status, manualInstructions) {
+  async function copyCalendarLink(manualInstructions) {
     try {
       await navigator.clipboard.writeText(subscriptionUrl.href);
       status.textContent = "Calendar link copied.";
       return true;
     } catch {
-      otherOptions.open = true;
+      help.open = true;
       status.textContent = manualInstructions;
       return false;
     }
@@ -1142,28 +1103,15 @@ body > .calendar-jump-bar a:focus-visible,
   if (navigator.clipboard?.writeText) {
     copyButton.hidden = false;
     copyButton.addEventListener("click", function () {
-      copyCalendarLink(
-        document.getElementById("subscription-status"),
-        "Touch and hold or select the link under Other Calendar Options to copy it."
-      );
+      copyCalendarLink("Touch and hold or select the link above to copy it.");
     });
   }
-
-  appleCalendar.querySelector("summary").addEventListener("click", function () {
-    if (!appleCalendar.open) {
-      copyCalendarLink(
-        document.getElementById("apple-calendar-status"),
-        "Copy the link under Other Calendar Options first."
-      );
-    }
-  });
 
   googleCalendar.addEventListener("click", async function openGoogle(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const copied = await copyCalendarLink(
-      document.getElementById("google-calendar-status"),
-      "Copy the link under Other Calendar Options, then click Open Google Calendar again."
+      "Copy the link above, then click Google Calendar again."
     );
     if (copied) {
       window.location.assign(googleCalendar.href);
