@@ -13,6 +13,8 @@
   const CASUAL =
     `<a href="${FORMAL_URL}" target="_blank" rel="noopener noreferrer">Casual</a>`;
 
+  // Keep startTime (24-hour Eastern time) in sync with confirmed times shown in short/details.
+  // Omit it for date-only events or when a single start time is unconfirmed.
   const EVENTS = [
 
     /* HIGH SCHOOL EVENTS */
@@ -25,6 +27,7 @@
       label: "Oct 27",
       k: "Concert",
       t: "Halloween Concert",
+      startTime: "19:00",
       short: "7:00 PM • Location TBD",
       details: `
         <p><strong>Tuesday, October 27, 2026</strong></p>
@@ -41,6 +44,7 @@
       label: "Jan 15",
       k: "Concert",
       t: "Winter Concert",
+      startTime: "19:00",
       short: "7:00 PM • Western Branch High School",
       details: `
         <p><strong>Friday, January 15, 2027</strong></p>
@@ -75,6 +79,7 @@
       label: "Jun 1",
       k: "Concert",
       t: "Spring Concert",
+      startTime: "19:00",
       short: "7:00 PM",
       details: `
         <p><strong>Tuesday, June 1, 2027</strong></p>
@@ -144,6 +149,7 @@
       label: "Oct 27",
       k: "Concert",
       t: "Fall Concert",
+      startTime: "19:00",
       short: "8th Grade* • 7:00 PM",
       details: `
         <p><strong>Tuesday, October 27, 2026</strong></p>
@@ -163,6 +169,7 @@
       label: "Nov 19",
       k: "Performance",
       t: "VA Arts Festival Quartet Performance",
+      startTime: "09:30",
       short: "6th, 7th & 8th • 9:30 AM • Not open to the public",
       details: `
         <p><strong>Thursday, November 19, 2026</strong></p>
@@ -184,6 +191,7 @@
       label: "Dec 10",
       k: "Concert",
       t: "Winter Concert",
+      startTime: "19:30",
       short: "6th*, 7th* & 8th* • 7:30 PM • Jolliff Auditorium",
       details: `
 
@@ -348,6 +356,7 @@
       label: "Jan 15",
       k: "District Event",
       t: "Jr. District Event",
+      startTime: "18:30",
       short: "Select 7th & 8th • 6:30 PM",
       details: `
         <p><strong>Friday, January 15, 2027</strong></p>
@@ -394,6 +403,7 @@
       label: "Mar 10",
       k: "Concert",
       t: "Pre-Assessment Concert",
+      startTime: "19:00",
       short: "8th Grade* • 7:00 PM",
       details: `
         <p><strong>Wednesday, March 10, 2027</strong></p>
@@ -434,6 +444,7 @@
       label: "Mar 25",
       k: "Performance",
       t: "Music In Our Schools Month Concert",
+      startTime: "14:15",
       short: "6th Grade* • 2:15 PM",
       details: `
         <p><strong>Thursday, March 25, 2027</strong></p>
@@ -453,6 +464,7 @@
       label: "Apr 23",
       k: "All-City",
       t: "All-City Event",
+      startTime: "18:30",
       short: "Select 6th & 7th • 6:30 PM",
       details: `
         <p><strong>Friday, April 23, 2027</strong></p>
@@ -472,6 +484,7 @@
       label: "May 4",
       k: "Concert",
       t: "Spring Concert - 7th Grade",
+      startTime: "19:00",
       short: "7th Grade* • 7:00 PM",
       details: `
         <p><strong>Tuesday, May 4, 2027</strong></p>
@@ -491,6 +504,7 @@
       label: "May 5",
       k: "Concert",
       t: "Spring Concert - 6th & 8th Grade",
+      startTime: "19:00",
       short: "6th* & 8th* Grade • 7:00 PM",
       details: `
         <p><strong>Wednesday, May 5, 2027</strong></p>
@@ -540,6 +554,7 @@
       label: "Oct 4",
       k: "Free Community Event",
       t: "CommUNITY Play-In & Sing-Along",
+      startTime: "15:00",
       short: "VSO Play-In & Sing-Along • 3:00 PM",
       details: `
         <p><strong>Sunday, October 4, 2026</strong></p>
@@ -645,6 +660,7 @@
       label: "Oct 8",
       k: "Meeting",
       t: "WBOPA Monthly Meeting",
+      startTime: "19:30",
       short: "Monthly Meeting • 7:30 PM",
       details: `
         <p><strong>Thursday, October 8, 2026</strong></p>
@@ -671,6 +687,7 @@
       label: "Oct 10",
       k: "Fundraiser / Volunteer",
       t: "Fall Flower Sale Pickup & Volunteer Day",
+      startTime: "08:45",
       short: "Flower Pickup • 8:45 AM to 11:00 AM",
       details: `
         <p><strong>Saturday, October 10, 2026</strong></p>
@@ -706,6 +723,7 @@
       label: "Nov 12",
       k: "Meeting",
       t: "WBOPA Monthly Meeting",
+      startTime: "19:30",
       short: "Monthly Meeting • 7:30 PM",
       details: `
         <p><strong>Thursday, November 12, 2026</strong></p>
@@ -756,6 +774,10 @@
     return "Community";
   }
 
-  window.orchestraCalendar = { eventsByDate, groupName };
+  if (typeof module === "object" && module.exports) {
+    module.exports = { events: EVENTS, groupName };
+  } else {
+    window.orchestraCalendar = { eventsByDate, groupName };
+  }
 
 })();
