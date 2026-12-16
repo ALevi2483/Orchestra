@@ -630,7 +630,7 @@ body > .calendar-jump-bar a:focus-visible,
 
       <div class="calendar-subscription-devices">
         <a class="button" href="webcal://westernbranchorchestra.org/calendar.ics">Apple Calendar (iPhone / iPad)</a>
-        <a class="button" id="open-google-calendar" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">Google Calendar (Android)</a>
+        <a class="button" href="https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwesternbranchorchestra.org%2Fcalendar.ics">Google Calendar (Android)</a>
       </div>
       <p class="calendar-subscription-note">Set up Google Calendar once on a computer to see events on your phone.</p>
 
@@ -641,7 +641,7 @@ body > .calendar-jump-bar a:focus-visible,
           <button type="button" class="button copy-calendar-link" id="copy-subscription" hidden>Copy Calendar Link</button>
           <p id="subscription-status" role="status"></p>
           <p><strong>Apple Calendar:</strong> If you see a security warning, cancel it. If the prompt doesn’t open or you canceled it, copy the link above. In Calendar, tap <strong>Calendars → Add Calendar → Add Subscription Calendar</strong>. Paste the link, then tap <strong>Subscribe</strong> and <strong>Add</strong>. On a Mac, use <strong>File → New Calendar Subscription</strong>.</p>
-          <p><strong>Google Calendar:</strong> On a computer, sign in with the Google account you use on your phone. Click the Google Calendar button above, paste the calendar link into <strong>URL of calendar</strong>, then click <strong>Add calendar</strong>.</p>
+          <p><strong>Google Calendar:</strong> If the main button doesn’t offer to add the calendar, <a id="open-google-calendar" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">open Google Calendar setup</a> on a computer. Sign in with the account you use on your phone, paste the calendar link into <strong>URL of calendar</strong>, then click <strong>Add calendar</strong>.</p>
           <details>
             <summary><strong>Other Calendar Options</strong></summary>
             <ul>
@@ -1111,7 +1111,7 @@ body > .calendar-jump-bar a:focus-visible,
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const copied = await copyCalendarLink(
-      "Copy the link above, then click Google Calendar again."
+      "Copy the link above, then click Open Google Calendar setup again."
     );
     if (copied) {
       window.location.assign(googleCalendar.href);
