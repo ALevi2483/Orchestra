@@ -39,15 +39,15 @@
     {
       id: "event-wbhs-winter",
       g: "wbhs",
-      d: "2027-01-15",
-      to: "2027-01-15",
-      label: "Jan 15",
+      d: "2026-12-15",
+      to: "2026-12-15",
+      label: "Dec 15",
       k: "Concert",
       t: "Winter Concert",
       startTime: "19:00",
       short: "7:00 PM • Western Branch High School",
       details: `
-        <p><strong>Friday, January 15, 2027</strong></p>
+        <p><strong>Tuesday, December 15, 2026</strong></p>
         <p><strong>7:00 PM</strong></p>
         <p><strong>Location:</strong> Western Branch High School</p>
       `
