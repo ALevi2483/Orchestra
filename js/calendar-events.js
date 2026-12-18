@@ -128,7 +128,8 @@
       label: "Oct 24",
       k: "Audition",
       t: "Jr. District Audition",
-      short: "Interested 7th & 8th • Jolliff MS",
+      short: "Interested 7th & 8th graders • Jolliff Middle School • " +
+        "Report between 8:30 AM and 3:30 PM • Time slots scheduled for release by Oct 16",
       details: `
         <p><strong>Saturday, October 24, 2026</strong></p>
         <p>Interested 7th and 8th grade students</p>
@@ -150,7 +151,8 @@
       k: "Concert",
       t: "Fall Concert",
       startTime: "19:00",
-      short: "8th Grade* • 7:00 PM",
+      short: "7:00 PM at Western Branch High School • Required for 8th grade • " +
+        "Report at 5:45 PM • Formal attire",
       details: `
         <p><strong>Tuesday, October 27, 2026</strong></p>
         <p>8th Grade*</p>
@@ -170,7 +172,8 @@
       k: "Performance",
       t: "VA Arts Festival Quartet Performance",
       startTime: "09:30",
-      short: "6th, 7th & 8th • 9:30 AM • Not open to the public",
+      short: "9:30 AM at Jolliff Middle School • Grades 6, 7 and 8 • " +
+        "Released from class to report at 9:15 AM • Not open to the public",
       details: `
         <p><strong>Thursday, November 19, 2026</strong></p>
         <p>6th, 7th and 8th Grade</p>
@@ -192,7 +195,8 @@
       k: "Concert",
       t: "Winter Concert",
       startTime: "19:30",
-      short: "6th*, 7th* & 8th* • 7:30 PM • Jolliff Auditorium",
+      short: "7:30 PM at Jolliff Middle School Auditorium • Required for grades 6, 7 and 8 • " +
+        "Report by 7:10 PM (6th), 6:40 PM (7th) or 6:50 PM (8th) • Formal attire",
       details: `
 
         <p>
@@ -357,7 +361,8 @@
       k: "District Event",
       t: "Jr. District Event",
       startTime: "18:30",
-      short: "Select 7th & 8th • 6:30 PM",
+      short: "6:30 PM at Western Branch High School • Selected 7th & 8th graders • " +
+        "Released from class to depart at 9:00 AM • Formal attire",
       details: `
         <p><strong>Friday, January 15, 2027</strong></p>
         <p>Select 7th and 8th grade students</p>
@@ -371,22 +376,17 @@
     {
       id: "event-jms-rising-sixth",
       g: "jms",
-      d: "2027-01-20",
-      to: "2027-01-21",
-      label: "Jan 20-21",
+      d: "2027-01-21",
+      to: "2027-01-22",
+      label: "Jan 21-22",
       k: "Performance",
       t: "Rising 6th Grade Performances",
-      short: "8th Grade* • TBD with select 7th",
+      short: "Around 10:45 AM both days at Jolliff Middle School • " +
+        "Required for 8th grade • Select 7th graders may also participate • " +
+        "Released from class to report at 9:50 AM • Casual attire • Not open to the public",
       details: `
-        <p>
-          <strong>
-            Tentatively Wednesday, January 20
-            and Thursday, January 21, 2027
-          </strong>
-        </p>
-        <p>
-          8th Grade* (TBD with select 7th grade students)
-        </p>
+        <p><strong>Thursday, January 21 and Friday, January 22, 2027</strong></p>
+        <p>8th Grade* (participation by selected 7th graders is still to be confirmed)</p>
         <p><strong>Location:</strong> Jolliff Middle School</p>
         <p><strong>Report:</strong> 9:50 AM, released from class</p>
         <p><strong>Performance:</strong> Approximately 10:45 AM</p>
@@ -404,7 +404,8 @@
       k: "Concert",
       t: "Pre-Assessment Concert",
       startTime: "19:00",
-      short: "8th Grade* • 7:00 PM",
+      short: "7:00 PM at Jolliff Middle School • Required for 8th grade • " +
+        "Report by 6:20 PM • Formal attire",
       details: `
         <p><strong>Wednesday, March 10, 2027</strong></p>
         <p>8th Grade*</p>
@@ -423,14 +424,17 @@
       label: "Mar 16-18",
       k: "Assessment",
       t: "State Assessment Performance",
-      short: "8th Grade* • Details TBD",
+      short: "Indian River High School • March 16, 17 or 18 (one day only) • " +
+        "Required for 8th grade • Formal attire • " +
+        "Exact date and all times TBD",
       details: `
         <p><strong>March 16, 17, or 18, 2027</strong></p>
         <p>8th Grade*</p>
+        <p><strong>Location:</strong> Indian River High School</p>
         <p>
-          Date, location, report time, departure time,
-          return time, and performance time
-          are to be determined.
+          Students will perform on one of these three days.
+          The exact date and the report, departure, return and
+          performance times are still to be determined.
         </p>
         <p><strong>Attire:</strong> ${FORMAL}</p>
       `
@@ -445,7 +449,8 @@
       k: "Performance",
       t: "Music In Our Schools Month Concert",
       startTime: "14:15",
-      short: "6th Grade* • 2:15 PM",
+      short: "2:15 PM at Jolliff Middle School • Required for 6th grade • " +
+        "Released from class to report at 1:40 PM • Casual attire",
       details: `
         <p><strong>Thursday, March 25, 2027</strong></p>
         <p>6th Grade*</p>
@@ -465,7 +470,8 @@
       k: "All-City",
       t: "All-City Event",
       startTime: "18:30",
-      short: "Select 6th & 7th • 6:30 PM",
+      short: "6:30 PM at Greenbrier Middle School • Selected 6th & 7th graders • " +
+        "Released from class to depart at 9:00 AM • Formal attire",
       details: `
         <p><strong>Friday, April 23, 2027</strong></p>
         <p>Select 6th and 7th grade students</p>
@@ -485,7 +491,8 @@
       k: "Concert",
       t: "Spring Concert - 7th Grade",
       startTime: "19:00",
-      short: "7th Grade* • 7:00 PM",
+      short: "7:00 PM at Jolliff Middle School • Required for 7th grade • " +
+        "Report by 6:20 PM • Formal attire",
       details: `
         <p><strong>Tuesday, May 4, 2027</strong></p>
         <p>7th Grade*</p>
@@ -505,7 +512,8 @@
       k: "Concert",
       t: "Spring Concert - 6th & 8th Grade",
       startTime: "19:00",
-      short: "6th* & 8th* Grade • 7:00 PM",
+      short: "7:00 PM at Jolliff Middle School • Required for 6th & 8th grades • " +
+        "Report by 6:40 PM (6th) or 6:20 PM (8th) • Formal attire",
       details: `
         <p><strong>Wednesday, May 5, 2027</strong></p>
         <p>6th Grade* and 8th Grade*</p>
@@ -528,7 +536,8 @@
       label: "Jun 5",
       k: "Performance / Trip",
       t: "Music In The Parks Performance",
-      short: "Interested 8th Grade • Busch Gardens",
+      short: "Interested 8th graders • Competition at a Peninsula-area school, then Busch Gardens • " +
+        "Casual attire • All times TBD",
       details: `
         <p><strong>Saturday, June 5, 2027</strong></p>
         <p>Interested 8th grade students</p>
